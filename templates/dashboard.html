@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+<div class="cards">
+    <div class="card card-blue">
+        <p class="card-label">Total Students</p>
+        <p class="card-number">{{ total_students }}</p>
+    </div>
+    <div class="card card-green">
+        <p class="card-label">Total Teachers</p>
+        <p class="card-number">{{ total_teachers }}</p>
+    </div>
+    <div class="card card-orange">
+        <p class="card-label">Total Classes</p>
+        <p class="card-number">{{ total_classes }}</p>
+    </div>
+    <div class="card card-purple">
+        <p class="card-label">Total Fees Collected</p>
+        <p class="card-number">{{ total_fees }}</p>
+    </div>
+</div>
+
+<div class="two-columns">
+    <div class="box">
+        <h3>Recently Added Students</h3>
+        <table>
+            <tr><th>Roll No</th><th>Name</th><th>Class</th><th>Admission Date</th></tr>
+            {% for student in recent_students %}
+            <tr>
+                <td>{{ student.roll_number }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.class_name }}</td>
+                <td>{{ student.admission_date }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">No students added yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="box">
+        <h3>Recent Fee Records</h3>
+        <table>
+            <tr><th>Student</th><th>Amount</th><th>Date</th><th>Status</th></tr>
+            {% for fee in recent_fees %}
+            <tr>
+                <td>{{ fee.name }}</td>
+                <td>{{ fee.amount }}</td>
+                <td>{{ fee.payment_date }}</td>
+                <td><span class="badge {{ fee.status|lower }}">{{ fee.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">No fee records yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

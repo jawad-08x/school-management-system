@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Classes &amp; Subjects{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Classes &amp; Subjects</h1>
+
+<div class="two-columns">
+    <div class="box">
+        <h3>Add Class</h3>
+        <form method="POST" action="{{ url_for('classes') }}">
+            <label>Class Name</label>
+            <input type="text" name="class_name" placeholder="Example: Class 5" required>
+            <button type="submit" class="btn">Add Class</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h3>Add Subject to a Class</h3>
+        <form method="POST" action="{{ url_for('add_subject') }}">
+            <label>Class</label>
+            <select name="class_id" required>
+                <option value="">-- Select class --</option>
+                {% for c in classes_list %}
+                <option value="{{ c.id }}">{{ c.class_name }}</option>
+                {% endfor %}
+            </select>
+            <label>Subject Name</label>
+            <input type="text" name="subject_name" placeholder="Example: Mathematics" required>
+            <button type="submit" class="btn">Add Subject</button>
+        </form>
+    </div>
+</div>
+
+<div class="two-columns">
+    <div class="box">
+        <h3>Available Classes</h3>
+        <table>
+            <tr><th>Class</th><th>Action</th></tr>
+            {% for c in classes_list %}
+            <tr>
+                <td>{{ c.class_name }}</td>
+                <td class="actions">
+                    <form method="POST" action="{{ url_for('delete_class', class_id=c.id) }}">
+                        <button type="submit" class="btn btn-small btn-red">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="2" class="empty">No classes added yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="box">
+        <h3>Subjects</h3>
+        <table>
+            <tr><th>Class</th><th>Subject</th><th>Action</th></tr>
+            {% for s in subjects_list %}
+            <tr>
+                <td>{{ s.class_name }}</td>
+                <td>{{ s.subject_name }}</td>
+                <td class="actions">
+                    <form method="POST" action="{{ url_for('delete_subject', subject_id=s.id) }}">
+                        <button type="submit" class="btn btn-small btn-red">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="empty">No subjects added yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

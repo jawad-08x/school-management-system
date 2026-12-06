@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Teachers{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Teachers Management</h1>
+
+<div class="box">
+    {% if edit_teacher %}
+        <h3>Edit Teacher</h3>
+        <form method="POST" action="{{ url_for('update_teacher', id=edit_teacher.id) }}" class="form-grid">
+            <div><label>Teacher ID</label>
+                <input type="text" name="teacher_id" value="{{ edit_teacher.teacher_id }}" required></div>
+            <div><label>Teacher Name</label>
+                <input type="text" name="name" value="{{ edit_teacher.name }}" required></div>
+            <div><label>Contact Number</label>
+                <input type="text" name="contact" value="{{ edit_teacher.contact }}" required></div>
+            <div><label>Email</label>
+                <input type="email" name="email" value="{{ edit_teacher.email }}" required></div>
+            <div><label>Subject</label>
+                <input type="text" name="subject" value="{{ edit_teacher.subject }}" required></div>
+            <div><label>Monthly Salary</label>
+                <input type="number" step="0.01" min="0" name="salary" value="{{ edit_teacher.salary }}" required></div>
+            <div class="form-buttons">
+                <button type="submit" class="btn">Save Changes</button>
+                <a href="{{ url_for('teachers') }}" class="btn btn-grey">Cancel</a>
+            </div>
+        </form>
+    {% else %}
+        <h3>Add New Teacher</h3>
+        <form method="POST" action="{{ url_for('teachers') }}" class="form-grid">
+            <div><label>Teacher ID</label>
+                <input type="text" name="teacher_id" required></div>
+            <div><label>Teacher Name</label>
+                <input type="text" name="name" required></div>
+            <div><label>Contact Number</label>
+                <input type="text" name="contact" required></div>
+            <div><label>Email</label>
+                <input type="email" name="email" required></div>
+            <div><label>Subject</label>
+                <input type="text" name="subject" required></div>
+            <div><label>Monthly Salary</label>
+                <input type="number" step="0.01" min="0" name="salary" required></div>
+            <div class="form-buttons">
+                <button type="submit" class="btn">Add Teacher</button>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+<div class="box">
+    <h3>All Teachers</h3>
+    <table>
+        <tr>
+            <th>Teacher ID</th><th>Name</th><th>Contact</th><th>Email</th>
+            <th>Subject</th><th>Monthly Salary</th><th>Actions</th>
+        </tr>
+        {% for t in teachers_list %}
+        <tr>
+            <td>{{ t.teacher_id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.contact }}</td>
+            <td>{{ t.email }}</td>
+            <td>{{ t.subject }}</td>
+            <td>{{ t.salary }}</td>
+            <td class="actions">
+                <a href="{{ url_for('teachers', edit=t.id) }}" class="btn btn-small">Edit</a>
+                <form method="POST" action="{{ url_for('delete_teacher', id=t.id) }}">
+                    <button type="submit" class="btn btn-small btn-red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty">No teachers added yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

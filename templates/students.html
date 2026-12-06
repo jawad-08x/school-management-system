@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Students Management</h1>
+
+<div class="box">
+    {% if edit_student %}
+        <h3>Edit Student</h3>
+        <form method="POST" action="{{ url_for('update_student', student_id=edit_student.id) }}" class="form-grid">
+            <div><label>Roll Number</label>
+                <input type="text" name="roll_number" value="{{ edit_student.roll_number }}" required></div>
+            <div><label>Student Name</label>
+                <input type="text" name="name" value="{{ edit_student.name }}" required></div>
+            <div><label>Father's Name</label>
+                <input type="text" name="father_name" value="{{ edit_student.father_name }}" required></div>
+            <div><label>Class</label>
+                <select name="class_id" required>
+                    {% for c in classes_list %}
+                    <option value="{{ c.id }}" {% if c.id == edit_student.class_id %}selected{% endif %}>{{ c.class_name }}</option>
+                    {% endfor %}
+                </select></div>
+            <div><label>Contact Number</label>
+                <input type="text" name="contact" value="{{ edit_student.contact }}" required></div>
+            <div><label>Address</label>
+                <input type="text" name="address" value="{{ edit_student.address }}" required></div>
+            <div><label>Admission Date</label>
+                <input type="date" name="admission_date" value="{{ edit_student.admission_date }}" required></div>
+            <div class="form-buttons">
+                <button type="submit" class="btn">Save Changes</button>
+                <a href="{{ url_for('students') }}" class="btn btn-grey">Cancel</a>
+            </div>
+        </form>
+    {% else %}
+        <h3>Add New Student</h3>
+        <form method="POST" action="{{ url_for('students') }}" class="form-grid">
+            <div><label>Roll Number</label>
+                <input type="text" name="roll_number" required></div>
+            <div><label>Student Name</label>
+                <input type="text" name="name" required></div>
+            <div><label>Father's Name</label>
+                <input type="text" name="father_name" required></div>
+            <div><label>Class</label>
+                <select name="class_id" required>
+                    <option value="">-- Select class --</option>
+                    {% for c in classes_list %}
+                    <option value="{{ c.id }}">{{ c.class_name }}</option>
+                    {% endfor %}
+                </select></div>
+            <div><label>Contact Number</label>
+                <input type="text" name="contact" required></div>
+            <div><label>Address</label>
+                <input type="text" name="address" required></div>
+            <div><label>Admission Date</label>
+                <input type="date" name="admission_date" required></div>
+            <div class="form-buttons">
+                <button type="submit" class="btn">Add Student</button>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+<div class="box">
+    <h3>All Students</h3>
+    <table>
+        <tr>
+            <th>Roll No</th><th>Name</th><th>Father's Name</th><th>Class</th>
+            <th>Contact</th><th>Address</th><th>Admission Date</th><th>Actions</th>
+        </tr>
+        {% for s in students_list %}
+        <tr>
+            <td>{{ s.roll_number }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.father_name }}</td>
+            <td>{{ s.class_name }}</td>
+            <td>{{ s.contact }}</td>
+            <td>{{ s.address }}</td>
+            <td>{{ s.admission_date }}</td>
+            <td class="actions">
+                <a href="{{ url_for('students', edit=s.id) }}" class="btn btn-small">Edit</a>
+                <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}">
+                    <button type="submit" class="btn btn-small btn-red">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="empty">No students added yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

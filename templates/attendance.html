@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Attendance Management{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Attendance Management</h1>
+
+<div class="box">
+    <h3>Mark Attendance</h3>
+    <form method="POST" action="{{ url_for('attendance') }}" class="form-grid">
+        <div>
+            <label>Student</label>
+            <select name="student_id" required>
+                <option value="">-- Select student --</option>
+                {% for s in students_list %}
+                <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Date</label>
+            <input type="date" name="attendance_date" required>
+        </div>
+
+        <div>
+            <label>Status</label>
+            <select name="status" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn">Save Attendance</button>
+        </div>
+    </form>
+</div>
+
+<div class="box">
+    <h3>Attendance Records</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Roll No</th>
+            <th>Student</th>
+            <th>Status</th>
+        </tr>
+
+        {% for a in attendance_list %}
+        <tr>
+            <td>{{ a.attendance_date }}</td>
+            <td>{{ a.roll_number }}</td>
+            <td>{{ a.name }}</td>
+            <td><span class="badge {{ a.status|lower }}">{{ a.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" class="empty">No attendance saved yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

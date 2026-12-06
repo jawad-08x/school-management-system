@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Exams &amp; Results{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Exams &amp; Results</h1>
+
+<div class="box">
+    <h3>Add Result</h3>
+    <form method="POST" action="{{ url_for('results') }}" class="form-grid">
+        <div><label>Student</label>
+            <select name="student_id" required>
+                <option value="">-- Select student --</option>
+                {% for s in students_list %}
+                <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.name }}</option>
+                {% endfor %}
+            </select></div>
+        <div><label>Subject</label>
+            <select name="subject_id" required>
+                <option value="">-- Select subject --</option>
+                {% for sub in subjects_list %}
+                <option value="{{ sub.id }}">{{ sub.subject_name }} ({{ sub.class_name }})</option>
+                {% endfor %}
+            </select></div>
+        <div><label>Obtained Marks</label>
+            <input type="number" name="obtained_marks" min="0" required></div>
+        <div><label>Total Marks</label>
+            <input type="number" name="total_marks" min="1" required></div>
+        <div class="form-buttons">
+            <button type="submit" class="btn">Save Result</button>
+        </div>
+    </form>
+</div>
+
+<div class="box">
+    <h3>Student Results</h3>
+    <table>
+        <tr>
+            <th>Roll No</th><th>Student</th><th>Subject</th><th>Obtained</th>
+            <th>Total</th><th>Percentage</th><th>Grade</th>
+        </tr>
+        {% for r in results_list %}
+        <tr>
+            <td>{{ r.roll_number }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.subject_name }}</td>
+            <td>{{ r.obtained_marks }}</td>
+            <td>{{ r.total_marks }}</td>
+            <td>{{ r.percentage }}%</td>
+            <td><span class="badge grade-{{ r.grade|lower }}">{{ r.grade }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty">No results saved yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
